@@ -1,0 +1,31 @@
+[model]
+vocab_size = 4096
+d_model = 128
+d_embed = 64
+mrl_dims = [32, 64]
+n_fast_layers = 2
+n_fast_heads = 4
+n_global_slots = 4
+n_cand_layers = 2
+n_rerank_layers = 1
+max_global_chunks = 64
+max_chunk_tokens = 96
+max_cand_tokens = 64
+stage1_topk = 16
+max_local_mem_tokens = 32
+n_cross_heads = 4
+
+[train]
+batch_size = 32
+max_steps = 200
+muon_lr = 0.02
+adamw_lr = 0.001
+weight_decay = 0.01
+warmup_steps = 20
+grad_clip = 1.0
+annotation_drop_prob = 0.25
+prior_drop_prob = 0.15
+global_shuffle_prob = 0.50
+kl_temp = 2.0
+kl_weight_max = 0.5
+ema_decay = 0.995

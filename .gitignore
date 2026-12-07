@@ -1,0 +1,47 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Model weights, datasets, dictionaries, and caches
+/artifacts/
+*.sznn
+*.szng
+*.szdc
+*.szdg
+*.sztk
+*.skk
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+*.bin.tmp
+*.npy
+*.npz
+*.jsonl
+*.parquet
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Editor & OS junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+[package]
+name = "suzuri-nn"
+version = "0.1.0"
+edition = "2024"
+description = "External-dictionary contextual reranker and auto-memory neural engine for IME"
+
+[lib]
+name = "suzuri_nn"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
