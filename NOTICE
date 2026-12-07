@@ -1,0 +1,115 @@
+suzuri-nn
+Copyright (c) 2026 Code Onigiri
+
+========================================================================
+1. Source Code License
+========================================================================
+The Rust inference engine and Python training code in this repository
+(`src/`, `examples/`, `train/`) are dual-licensed under either:
+
+  - MIT License (LICENSE-MIT)
+  - Apache License, Version 2.0 (LICENSE-APACHE)
+
+at your option. The Rust runtime has zero external crate dependencies.
+
+========================================================================
+2. Pretrained Model Weights & Statistical Artifacts (Apache-2.0)
+========================================================================
+The released model weights and statistical binaries:
+  - v7_clm_g3_ema.sznn (21.75M Gated DeltaNet CLM, INT8)
+  - v7_lattice.sznn    (5.43M Bidirectional Reading Lattice Scorer, INT8)
+  - ngram_v7.szng      (Surface Unigram + Bigram table)
+  - tokenizer.sztk     (16k subword + UTF-8 byte-fallback tokenizer)
+  - dict.szdc          (Conditional frequency cache)
+  - SKK-JISYO.v7-extra (6,287 modern/colloquial reading-surface pairs)
+
+are released under the Apache License, Version 2.0 (LICENSE-APACHE).
+
+These artifacts were trained or constructed using the following
+open-licensed datasets and linguistic tools (with gratitude to their
+creators and contributors):
+
+  - HuggingFaceFW/fineweb-2 (jpn_Jpan)
+    License: Open Data Commons Attribution License (ODC-By 1.0)
+    https://huggingface.co/datasets/HuggingFaceFW/fineweb-2
+
+  - hotchpotch/fineweb-2-edu-japanese (small_tokens_cleaned, sample_10BT)
+    License: ODC-By 1.0
+    https://huggingface.co/datasets/hotchpotch/fineweb-2-edu-japanese
+
+  - wikimedia/wikipedia (20231101.ja)
+    Copyright: Wikipedia contributors (Wikimedia Foundation)
+    License: CC-BY-SA 4.0 / GFDL
+    https://huggingface.co/datasets/wikimedia/wikipedia
+
+  - p1atdev/open2ch (all-corpus-cleaned)
+    License: Apache License 2.0
+    https://huggingface.co/datasets/p1atdev/open2ch
+
+  - llm-jp/llm-jp-instructions (v1.0)
+    License: CC-BY-4.0
+    https://huggingface.co/datasets/llm-jp/llm-jp-instructions
+
+  - globis-university/aozorabunko-clean (used in initial v5-G1 pretraining)
+    License: Public Domain / CC0
+    https://huggingface.co/datasets/globis-university/aozorabunko-clean
+
+  - SudachiPy & SudachiDict-core (used for reading annotation)
+    Copyright: Works Applications Co., Ltd.
+    License: Apache License 2.0
+    https://github.com/WorksApplications/SudachiDict
+
+========================================================================
+3. Optional Bundled External Dictionary: merged_v7.utf8.skk (GPL-3.0-or-later)
+========================================================================
+The optional pre-merged external SKK dictionary file `merged_v7.utf8.skk`
+(provided in GitHub Releases as `merged_v7.utf8.skk.gz` for convenience)
+is distributed under the GNU General Public License, Version 3.0 or
+later (LICENSES/GPL-3.0.txt).
+
+Because `suzuri-nn` loads any external SKK dictionary file dynamically at
+runtime, the GPL-3.0-or-later license applies strictly to the external
+dictionary data file `merged_v7.utf8.skk` and does not affect the
+`MIT OR Apache-2.0` license of the `suzuri-nn` engine source code. Users
+requiring a non-GPL deployment may supply their own permissive or
+proprietary SKK-format dictionary file instead.
+
+`merged_v7.utf8.skk` combines and cleans entries from:
+
+  (a) SKK Dictionaries (`skk-dev/dict`, https://skk-dev.github.io/dict):
+      - SKK-JISYO.L (GPL-2.0-or-later)
+        Copyright (C) 1988-1995, 1997, 1999-2014 Masahiko Sato, Hironobu
+        Takahashi, Masahiro Doteguchi, Miki Inooka, Yukiyoshi Kameyama,
+        Akihiko Sasaki, Dai Ando, Junichi Okukawa, Katsushi Sato,
+        Nobuhiro Yamagishi, NAKAJIMA Mikio, MITA Yuusuke, SKK Development Team
+      - SKK-JISYO.assoc (GPL-2.0-or-later)
+        Copyright (C) 2002 NAKAJIMA Mikio, 2005-2006 MITA Yuusuke,
+        SKK Development Team
+      - SKK-JISYO.china_taiwan (GPL-2.0-or-later)
+        Copyright (C) 2000 NAKAJIMA Mikio, SKK Development Team
+      - SKK-JISYO.fullname (GPL-2.0-or-later)
+        Copyright (C) 2004-2006 Akie Kaidoh, SKK Development Team
+      - SKK-JISYO.geo (GPL-2.0-or-later)
+        Copyright (C) 2001-2005 IIDA Yosiaki, SKK Development Team
+      - SKK-JISYO.jinmei (GPL-2.0-or-later)
+        Copyright (C) 1993 Wnn Consortium (OMRON SOFTWARE Co., Ltd.),
+        2002-2004 SKK Development Team
+      - SKK-JISYO.law (GPL-2.0-or-later)
+        Copyright (C) 1998-1999 Hiroshi Komatsu, 2001-2004 Mikio NAKAJIMA,
+        SKK Development Team
+      - SKK-JISYO.propernoun (GPL-2.0-or-later)
+        Copyright (C) 2003-2006 MITA Yuusuke, SKK Development Team
+      - SKK-JISYO.station (GPL-2.0-or-later)
+        Copyright (C) 2003-2005 MITA Yuusuke, SKK Development Team
+      - SKK-JISYO.itaiji (Public Domain)
+      - SKK-JISYO.okinawa (Public Domain)
+
+  (b) Japanese Wikipedia title/reading entries (`SKK-JISYO.wiki.clean`):
+      Derived from Japanese Wikipedia (20231101.ja) by Wikipedia
+      contributors, licensed under CC-BY-SA 4.0 (one-way compatible with
+      GPL-3.0 as recognized by Creative Commons and the Free Software
+      Foundation).
+
+  (c) `SKK-JISYO.v7-extra` (Apache License 2.0, compatible with GPL-3.0):
+      6,287 modern/colloquial entries extracted by `suzuri-nn`, with 24
+      spurious pure-hiragana single-ASCII-digit/letter entries removed.
